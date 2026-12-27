@@ -1,0 +1,28 @@
+# Stammbuch
+
+Gemeinsame Regeln der Programmfamilie, ohne Oberfläche und ohne Dateizugriff:
+
+- **Kursschlüssel** aus Fachkürzel, Lerngruppe und Halbjahr (`Mat gr6 26-2`)
+- **Halbjahr und Schuljahr** (`26-2` und `27-1` gehören beide zu 2026/27)
+- **Fachkürzel** (Mathematik → Mat)
+- **Namensabgleich** (Müller = Mueller, „Nachname, Vorname“ wird umgedreht)
+- **Löschfristen**: ab wann personenbezogene Daten eines Schuljahrs zu löschen sind
+
+Stammbuch speichert selbst nichts. Personen, Lerngruppen, Noten und Klausuren liegen in den Programmen.
+
+## Einbinden
+
+Als Nachbar-Ordner, bearbeitbar installiert. In der `requirements.txt` des Programms, vor `-e .`:
+
+```
+-e ../stammbuch
+```
+
+## Entwickeln
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt -e .
+.venv/Scripts/python -m pytest
+.venv/Scripts/python -m ruff check .
+```
