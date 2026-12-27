@@ -4,6 +4,7 @@ Gemeinsame Regeln der Programmfamilie, ohne Oberfläche und ohne Dateizugriff:
 
 - **Kursschlüssel** aus Fachkürzel, Lerngruppe und Halbjahr (`Mat gr6 26-2`)
 - **Halbjahr und Schuljahr** (`26-2` und `27-1` gehören beide zu 2026/27)
+- **Lerngruppen-Name und Stufe** (`lila 5` → `lila-5`, Stufe 1 bis 13)
 - **Fachkürzel** (Mathematik → Mat)
 - **Namensabgleich** (Müller = Mueller, „Nachname, Vorname“ wird umgedreht)
 - **Löschfristen**: ab wann personenbezogene Daten eines Schuljahrs zu löschen sind

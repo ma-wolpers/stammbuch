@@ -11,6 +11,7 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 | `subjects` | Standardfächer und Kürzel | – |
 | `school_term` | `SchoolTerm` (Halbjahr), `SchoolYear`, `SchoolYearEnd` | – |
 | `course_key` | `CourseKey` | `school_term` |
+| `learning_group` | Name und Stufe einer Lerngruppe | – |
 | `names` | `name_words` | – |
 | `retention` | `RetentionPolicy`, `RetentionStatus`, `Deferral` | `school_term` |
 

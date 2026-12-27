@@ -1,5 +1,6 @@
 # Development Log (stammbuch)
 
 ## [Unreleased]
+- **`learning_group` (2026-12-28).** Namens- und Stufenregel aus Kursplaners `validators.py`, weil Kartographs Register Lerngruppen genauso benennen muss. Neu: `group_name_key` (Groß- und Kleinschreibung macht keine neue Gruppe). Kein CHANGELOG-Eintrag.
 - **`SchoolTerm.school_half` (2026-12-28, Nutzerentscheidung „Schulhalbjahr drucken“).** Die Ziffer im Code zählt im Kalenderjahr, Texte für Menschen brauchen die Zählung im Schuljahr. Kein CHANGELOG-Eintrag.
 - **Erste Fassung (2026-12-27).** Fachkürzel aus Kursplaners `course_subject.py`. Namensabgleich als Vereinigung von Kartographs `normalize_name` (trennt auch an Komma und Semikolon) und Korrektors `name_words` (dreht „Nachname, Vorname“ um); neu ist, dass zerlegte Umlaute (NFD, z. B. aus macOS-Archiven) wie zusammengesetzte behandelt werden. `SchoolTerm.school_year` ersetzt Kursplaners `schoolyear_from_term`, das `27-1` dem Jahr 2027/28 zuordnete. Neu: `CourseKey` und die Fristregel (Nutzerentscheidungen: 6 Wochen nach Schuljahresende, 14 Tage Vorwarnung, Rest „verwürfelt“ oder „nichts“).
