@@ -149,6 +149,15 @@ class SchoolTerm:
         """School year this half-year belongs to (``26-2`` and ``27-1``: 2026/27)."""
         return SchoolYear(self.year if self.half == 2 else self.year - 1)
 
+    @property
+    def school_half(self) -> int:
+        """Position within the school year: ``1`` for ``26-2``, ``2`` for ``27-1``.
+
+        The number in the written form counts within the calendar year, so the
+        two are always opposite. Texts for people use this one.
+        """
+        return 1 if self.half == 2 else 2
+
     def __str__(self) -> str:
         """Return the written form, e.g. ``26-2``."""
         return f"{self.year % 100:02d}-{self.half}"

@@ -13,6 +13,11 @@ def test_both_half_years_belong_to_the_same_school_year():
     assert str(SchoolTerm.parse("27-1").school_year) == "2026/27"
 
 
+def test_school_half_counts_within_the_school_year():
+    """The half-year from summer to winter is the first one of the school year."""
+    assert [SchoolTerm.parse(text).school_half for text in ("26-2", "27-1")] == [1, 2]
+
+
 def test_written_form_round_trips():
     """Reading and writing are inverse, also with a leading zero and at the century's end."""
     for text in ("26-1", "26-2", "05-2", "99-2"):
