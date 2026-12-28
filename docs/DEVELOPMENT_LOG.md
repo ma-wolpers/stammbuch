@@ -1,6 +1,7 @@
 # Development Log (stammbuch)
 
 ## [Unreleased]
+- **`retention_ledger` und `mask_names` (2026-12-28).** Beides brauchen Kartograph und Korrektor beim Löschen gleich, darum hier statt zweimal. Kein CHANGELOG-Eintrag.
 - **Einstellungen der Löschfristen (2026-12-28).** `RetentionPolicy.from_settings`/`to_settings` sind die eine Quelle für Schlüssel und Standardwerte; bw-gui zeigt nur die Felder und prüft, dass die Schlüssel passen. Ein unbrauchbarer Wert ist ein Fehler, nie still der Standard. `collections.abc` ist dafür bewusst in der Liste erlaubter Importe. Kein CHANGELOG-Eintrag.
 - **`SchoolTerm.shifted` (2026-12-28).** Nachbarhalbjahre für die Auswahl beim Anlegen eines Kurses im Kartograph. Kein CHANGELOG-Eintrag.
 - **`learning_group` (2026-12-28).** Namens- und Stufenregel aus Kursplaners `validators.py`, weil Kartographs Register Lerngruppen genauso benennen muss. Neu: `group_name_key` (Groß- und Kleinschreibung macht keine neue Gruppe). Kein CHANGELOG-Eintrag.

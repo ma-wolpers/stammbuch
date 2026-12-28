@@ -12,8 +12,9 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 | `school_term` | `SchoolTerm` (Halbjahr), `SchoolYear`, `SchoolYearEnd` | – |
 | `course_key` | `CourseKey` | `school_term` |
 | `learning_group` | Name und Stufe einer Lerngruppe | – |
-| `names` | `name_words` | – |
+| `names` | `name_words`, `mask_names` (Namen in Freitexten ersetzen) | – |
 | `retention` | `RetentionPolicy` (auch als Einstellungswerte), `RetentionStatus`, `Deferral` | `school_term` |
+| `retention_ledger` | `RetentionLedger`: Zurückstellungen und Protokoll der Löschläufe, nur als Daten | `retention` |
 
 ## Invarianten
 
@@ -21,4 +22,7 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 - **Halbjahr eines Tages:** `SchoolTerm.containing` schätzt nach Monaten. Genaue Grenzen kommen aus dem Ferienkalender im Kursplaner.
 - **Kursschlüssel:** genau drei Teile ohne Leerzeichen, Text und Objekt sind verlustfrei ineinander überführbar. Das Kürzel wird nicht gegen die Fachliste geprüft, damit alte Schlüssel lesbar bleiben.
 - **Frist:** fällig = letzter Schultag des Schuljahrs + `grace_days`. Eine Zurückstellung verschiebt nur nach hinten und braucht einen Grund. `hold_years` verlängert für Abschlussprüfungen.
+- **Protokoll:** nur Tag, Programm und Anzahl. Mit einem gelöschten Eintrag verschwindet auch der Grund seiner Zurückstellung.
+- **Beschädigte Zurückstellungen** sind ein Fehler; sie gelten nie als „keine“, sonst stünden noch gebrauchte Daten zum Löschen an.
+- **Namen ersetzen:** nur ganze Wörter ab zwei Buchstaben. GRENZE: Ein Vorname, der auch ein gewöhnliches Wort ist, wird mit ersetzt; Verschreibungen und unbekannte Spitznamen bleiben stehen. Darum gibt `mask_names` die Treffer zum Prüfen zurück.
 - **Die Frist erlaubt nichts.** Ankündigen, Bestätigen und Löschen liegt in den Programmen; gelöscht wird nie ohne Bestätigung.
