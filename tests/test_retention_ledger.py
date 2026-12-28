@@ -29,3 +29,11 @@ def test_damaged_content_is_reported(raw):
     """An unreadable postponement must not turn into „due“."""
     with pytest.raises(ValueError):
         RetentionLedger.from_dict(raw)
+
+
+def test_runs_of_one_day_are_counted_together():
+    """The record says how much went on a day, not in how many steps."""
+    ledger = RetentionLedger().with_run(RUN, []).with_run(RUN, [])
+    assert [run.count for run in ledger.runs] == [4]
+    later = RetentionRun(date(2028, 9, 12), "Kartograph", 1)
+    assert ledger.with_run(later, []).runs[1:] == (later,)

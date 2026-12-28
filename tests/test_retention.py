@@ -95,3 +95,18 @@ def test_unusable_settings_are_never_replaced_silently(raw):
     """A period the user did not choose must not apply unnoticed."""
     with pytest.raises(ValueError):
         RetentionPolicy.from_settings(raw)
+
+
+@pytest.mark.parametrize(
+    ("until", "reason", "text"),
+    [
+        (date(2027, 9, 11), "Nachprüfung", "Zukunft"),
+        (date(2072, 9, 12), "Nachprüfung", "ein Jahr"),
+        (date(2027, 12, 1), " ", "Grund"),
+    ],
+)
+def test_new_postponement_is_checked(until, reason, text):
+    """Today, a mistyped year and a missing reason are refused."""
+    with pytest.raises(ValueError, match=text):
+        Deferral.decided_on(date(2027, 9, 11), until, reason)
+    assert Deferral.decided_on(date(2027, 9, 11), date(2028, 9, 11), "x").until == date(2028, 9, 11)

@@ -18,6 +18,8 @@ GRACE_WEEKS_KEY = "retention_grace_weeks"
 NOTICE_DAYS_KEY = "retention_notice_days"
 REMAINDER_KEY = "retention_remainder"
 _DAYS_PER_WEEK = 7
+MAX_DEFERRAL_DAYS = 366
+"""Longest postponement; also catches a mistyped year."""
 
 
 class Remainder(Enum):
@@ -58,6 +60,27 @@ class Deferral:
         """
         if not self.reason.strip():
             raise ValueError("Zum Zurückstellen gehört ein Grund.")
+
+    @classmethod
+    def decided_on(cls, today: date, until: date, reason: str) -> Deferral:
+        """Return a new postponement, checked against the day of the decision.
+
+        Stored postponements are read with the constructor instead; they may lie in the past.
+
+        Args:
+            today: Day of the decision.
+            until: First day on which the data counts as due again.
+            reason: Why it is still needed.
+
+        Raises:
+            ValueError: No reason, not in the future or further away than
+                :data:`MAX_DEFERRAL_DAYS`; the text is meant for the user.
+        """
+        if until <= today:
+            raise ValueError("Das Datum muss in der Zukunft liegen.")
+        if (until - today).days > MAX_DEFERRAL_DAYS:
+            raise ValueError("Höchstens ein Jahr zurückstellen, danach neu entscheiden.")
+        return cls(until, reason)
 
 
 @dataclass(frozen=True, slots=True)

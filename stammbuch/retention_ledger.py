@@ -51,13 +51,18 @@ class RetentionLedger:
     def with_run(self, run: RetentionRun, keys: Iterable[str]) -> RetentionLedger:
         """Return a copy after a run: its items lose their postponement and so its reason.
 
+        Runs of one program on one day are counted together.
+
         Args:
             run: The completed run.
             keys: Items it deleted.
         """
         gone = set(keys)
         kept = {key: deferral for key, deferral in self.deferrals.items() if key not in gone}
-        return RetentionLedger(kept, (*self.runs, run))
+        runs = self.runs
+        if runs and (runs[-1].day, runs[-1].program) == (run.day, run.program):
+            runs, run = runs[:-1], replace(run, count=runs[-1].count + run.count)
+        return RetentionLedger(kept, (*runs, run))
 
     def to_dict(self) -> dict[str, object]:
         """Return the JSON form."""
