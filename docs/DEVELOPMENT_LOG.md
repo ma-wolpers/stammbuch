@@ -1,6 +1,7 @@
 # Development Log (stammbuch)
 
 ## [Unreleased]
+- **`retention_texts` (2026-12-28).** Aus Kartographs `retention_texts`, weil der Korrektor dieselben Sätze braucht. Kein CHANGELOG-Eintrag.
 - **`subject_name_for_short` (2026-12-28).** Korrektor zeigt das Fach einer Klausur ausgeschrieben, im Kurs steht nur das Kürzel. Kein CHANGELOG-Eintrag.
 - **`Deferral.decided_on` (2026-12-28).** Neue Zurückstellungen liegen in der Zukunft und reichen höchstens ein Jahr; sonst wäre die Frist beliebig umgehbar und ein Tippfehler im Jahr fiele nicht auf. Läufe eines Tages zählt das Protokoll zusammen. Kein CHANGELOG-Eintrag.
 - **`retention_ledger` und `mask_names` (2026-12-28).** Beides brauchen Kartograph und Korrektor beim Löschen gleich, darum hier statt zweimal. Kein CHANGELOG-Eintrag.

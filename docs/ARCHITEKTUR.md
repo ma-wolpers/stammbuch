@@ -15,6 +15,7 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 | `names` | `name_words`, `mask_names` (Namen in Freitexten ersetzen) | – |
 | `retention` | `RetentionPolicy` (auch als Einstellungswerte), `RetentionStatus`, `Deferral` | `school_term` |
 | `retention_ledger` | `RetentionLedger`: Zurückstellungen und Protokoll der Löschläufe, nur als Daten | `retention` |
+| `retention_texts` | Sätze, die aus der Frist folgen: Zustand, Reihenfolge, Hinweiszeile, nächster Termin | `retention` |
 
 ## Invarianten
 
