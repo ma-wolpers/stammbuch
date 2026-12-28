@@ -37,6 +37,15 @@ def short_subject_for_course_subject(course_subject: str) -> str:
     return COURSE_SUBJECT_TO_SHORT[normalize_course_subject(course_subject)]
 
 
+def subject_name_for_short(short: str) -> str:
+    """Return the full name of a short subject or, if it is unknown, the short form itself.
+
+    Args:
+        short: Short form from a course key, e.g. ``"Mat"`` (gives ``"Mathematik"``).
+    """
+    return next((name for name, known in COURSE_SUBJECT_TO_SHORT.items() if known == short), short)
+
+
 def subject_short_or_name(subject: str) -> str:
     """Return the short form or, for an unknown subject, the trimmed name itself.
 

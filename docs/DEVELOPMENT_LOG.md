@@ -1,6 +1,7 @@
 # Development Log (stammbuch)
 
 ## [Unreleased]
+- **`subject_name_for_short` (2026-12-28).** Korrektor zeigt das Fach einer Klausur ausgeschrieben, im Kurs steht nur das Kürzel. Kein CHANGELOG-Eintrag.
 - **`Deferral.decided_on` (2026-12-28).** Neue Zurückstellungen liegen in der Zukunft und reichen höchstens ein Jahr; sonst wäre die Frist beliebig umgehbar und ein Tippfehler im Jahr fiele nicht auf. Läufe eines Tages zählt das Protokoll zusammen. Kein CHANGELOG-Eintrag.
 - **`retention_ledger` und `mask_names` (2026-12-28).** Beides brauchen Kartograph und Korrektor beim Löschen gleich, darum hier statt zweimal. Kein CHANGELOG-Eintrag.
 - **Einstellungen der Löschfristen (2026-12-28).** `RetentionPolicy.from_settings`/`to_settings` sind die eine Quelle für Schlüssel und Standardwerte; bw-gui zeigt nur die Felder und prüft, dass die Schlüssel passen. Ein unbrauchbarer Wert ist ein Fehler, nie still der Standard. `collections.abc` ist dafür bewusst in der Liste erlaubter Importe. Kein CHANGELOG-Eintrag.
