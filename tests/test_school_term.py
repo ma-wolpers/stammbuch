@@ -65,3 +65,9 @@ def test_year_end_must_exist_in_every_year():
     """29 February cannot end a school year."""
     with pytest.raises(ValueError):
         SchoolYearEnd(2, 29)
+
+
+@pytest.mark.parametrize(("steps", "term"), [(-2, "25-2"), (-1, "26-1"), (0, "26-2"), (1, "27-1"), (2, "27-2")])
+def test_neighbouring_half_years(steps, term):
+    """Counting crosses the turn of the year in both directions."""
+    assert str(SchoolTerm.parse("26-2").shifted(steps)) == term

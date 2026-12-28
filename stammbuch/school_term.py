@@ -158,6 +158,18 @@ class SchoolTerm:
         """
         return 1 if self.half == 2 else 2
 
+    def shifted(self, steps: int) -> SchoolTerm:
+        """Return the half-year *steps* later (negative: earlier); ``26-2`` plus one is ``27-1``.
+
+        Args:
+            steps: Number of half-years.
+
+        Raises:
+            ValueError: The result lies outside 2000-2099.
+        """
+        year, half = divmod(self.year * 2 + self.half - 1 + steps, 2)
+        return SchoolTerm(year, half + 1)
+
     def __str__(self) -> str:
         """Return the written form, e.g. ``26-2``."""
         return f"{self.year % 100:02d}-{self.half}"
