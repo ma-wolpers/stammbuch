@@ -13,7 +13,7 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 | `course_key` | `CourseKey` | `school_term` |
 | `learning_group` | Name und Stufe einer Lerngruppe | – |
 | `names` | `name_words` | – |
-| `retention` | `RetentionPolicy`, `RetentionStatus`, `Deferral` | `school_term` |
+| `retention` | `RetentionPolicy` (auch als Einstellungswerte), `RetentionStatus`, `Deferral` | `school_term` |
 
 ## Invarianten
 

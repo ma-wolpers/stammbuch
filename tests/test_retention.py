@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from stammbuch.retention import Deferral, RetentionPolicy, RetentionState
+from stammbuch.retention import Deferral, Remainder, RetentionPolicy, RetentionState
 from stammbuch.school_term import SchoolTerm, SchoolYear, SchoolYearEnd
 
 POLICY = RetentionPolicy()
@@ -71,3 +71,27 @@ def test_settings_move_the_due_day():
         RetentionPolicy(grace_days=-1)
     with pytest.raises(ValueError):
         POLICY.due_on(YEAR, hold_years=-1)
+
+
+def test_settings_roundtrip_and_defaults():
+    """Missing and ``None`` values mean the default; dialog values may be text."""
+    assert RetentionPolicy.from_settings({}) == RetentionPolicy.from_settings({"retention_grace_weeks": None}) == POLICY
+    policy = RetentionPolicy(SchoolYearEnd(8, 15), 21, 7, Remainder.NOTHING)
+    assert RetentionPolicy.from_settings(policy.to_settings()) == policy
+    assert RetentionPolicy.from_settings({"retention_grace_weeks": "3"}).grace_days == 21
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        {"retention_year_end": "31.02."},
+        {"retention_year_end": "Sommer"},
+        {"retention_grace_weeks": "bald"},
+        {"retention_grace_weeks": -1},
+        {"retention_remainder": "etwas"},
+    ],
+)
+def test_unusable_settings_are_never_replaced_silently(raw):
+    """A period the user did not choose must not apply unnoticed."""
+    with pytest.raises(ValueError):
+        RetentionPolicy.from_settings(raw)

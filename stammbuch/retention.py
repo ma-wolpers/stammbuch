@@ -6,11 +6,18 @@ programs; nothing here may be read as permission to delete without asking.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, timedelta
 from enum import Enum
 
 from stammbuch.school_term import DEFAULT_YEAR_END, SchoolYear, SchoolYearEnd
+
+YEAR_END_KEY = "retention_year_end"
+GRACE_WEEKS_KEY = "retention_grace_weeks"
+NOTICE_DAYS_KEY = "retention_notice_days"
+REMAINDER_KEY = "retention_remainder"
+_DAYS_PER_WEEK = 7
 
 
 class Remainder(Enum):
@@ -90,6 +97,36 @@ class RetentionPolicy:
         """
         if self.grace_days < 0 or self.notice_days < 0:
             raise ValueError("Fristen dürfen nicht negativ sein.")
+
+    @classmethod
+    def from_settings(cls, raw: Mapping[str, object]) -> RetentionPolicy:
+        """Read the policy from stored settings; a missing or ``None`` value means the default.
+
+        An unusable value is an error, never silently the default: the user would
+        believe in a period that does not apply.
+
+        Args:
+            raw: Values under the keys of this module.
+
+        Raises:
+            ValueError: A value is unusable; the text is meant for the user.
+        """
+        values = {**cls().to_settings(), **{key: value for key, value in raw.items() if value is not None}}
+        try:
+            weeks, notice = int(values[GRACE_WEEKS_KEY]), int(values[NOTICE_DAYS_KEY])
+            remainder = Remainder(values[REMAINDER_KEY])
+        except (TypeError, ValueError):
+            raise ValueError("Die Einstellungen zu den Löschfristen sind nicht lesbar.") from None
+        return cls(SchoolYearEnd.parse(str(values[YEAR_END_KEY])), weeks * _DAYS_PER_WEEK, notice, remainder)
+
+    def to_settings(self) -> dict[str, object]:
+        """Return the policy as raw settings (whole weeks, written end of the school year)."""
+        return {
+            YEAR_END_KEY: str(self.year_end),
+            GRACE_WEEKS_KEY: self.grace_days // _DAYS_PER_WEEK,
+            NOTICE_DAYS_KEY: self.notice_days,
+            REMAINDER_KEY: self.remainder.value,
+        }
 
     def due_on(self, school_year: SchoolYear, *, hold_years: int = 0) -> date:
         """Return the first day on which data of *school_year* is due, without postponement.

@@ -13,6 +13,7 @@ from datetime import date, timedelta
 
 _TERM = re.compile(r"(\d{2})-([12])")
 _TERM_IN_TEXT = re.compile(r"\b(\d{2}-[12])\b")
+_DAY_AND_MONTH = re.compile(r"(\d{1,2})\.(\d{1,2})\.?")
 _CENTURY = 2000
 _WINTER_TERM_LAST_MONTH = 1
 """The half-year that began in summer ends with January."""
@@ -37,6 +38,28 @@ class SchoolYearEnd:
             ValueError: Month and day are no valid date in a common year.
         """
         date(2001, self.month, self.day)
+
+    @classmethod
+    def parse(cls, text: str) -> SchoolYearEnd:
+        """Read day and month such as ``31.07.``; the last point may be missing.
+
+        Args:
+            text: The written form.
+
+        Raises:
+            ValueError: The text is no day that exists in every year.
+        """
+        match = _DAY_AND_MONTH.fullmatch(str(text or "").strip())
+        try:
+            if match is not None:
+                return cls(int(match.group(2)), int(match.group(1)))
+        except ValueError:
+            pass
+        raise ValueError("Das Ende des Schuljahrs muss ein Tag wie '31.07.' sein.")
+
+    def __str__(self) -> str:
+        """Return the written form, e.g. ``31.07.``."""
+        return f"{self.day:02d}.{self.month:02d}."
 
 
 DEFAULT_YEAR_END = SchoolYearEnd()
