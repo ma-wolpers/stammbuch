@@ -1,6 +1,7 @@
 # Development Log (stammbuch)
 
 ## [Unreleased]
+- **`point_step` und `checkbox_scoring` (2026-12-30).** Nutzerentscheidungen: kleinster Punkteschritt je Nutzer (Standard 0,5), Blattwerk warnt beim Schreiben, der Korrektor prüft Handpunkte und liest keine Kästchen, deren Anteil nicht passt. Beide brauchen denselben Anteil, darum zieht die Formel aus dem Korrektor (`core/domain/checkbox_scoring.code_points`, dort nur noch das Zählen der Kästchen) und die Schlüssel aus Blattwerks `answer_scoring` hierher. `decimal` ist bewusst erlaubt (Punkte ohne Gleitkommareste). Kein CHANGELOG-Eintrag.
 - **`retention_texts` (2026-12-28).** Aus Kartographs `retention_texts`, weil der Korrektor dieselben Sätze braucht. Kein CHANGELOG-Eintrag.
 - **`subject_name_for_short` (2026-12-28).** Korrektor zeigt das Fach einer Klausur ausgeschrieben, im Kurs steht nur das Kürzel. Kein CHANGELOG-Eintrag.
 - **`Deferral.decided_on` (2026-12-28).** Neue Zurückstellungen liegen in der Zukunft und reichen höchstens ein Jahr; sonst wäre die Frist beliebig umgehbar und ein Tippfehler im Jahr fiele nicht auf. Läufe eines Tages zählt das Protokoll zusammen. Kein CHANGELOG-Eintrag.

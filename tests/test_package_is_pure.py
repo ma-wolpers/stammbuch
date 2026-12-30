@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parents[1] / "stammbuch"
-ALLOWED = {"__future__", "collections", "dataclasses", "datetime", "enum", "re", "stammbuch", "unicodedata"}
+ALLOWED = {"__future__", "collections", "dataclasses", "datetime", "decimal", "enum", "re", "stammbuch", "unicodedata"}
 
 
 def _imported_roots(path: Path) -> set[str]:

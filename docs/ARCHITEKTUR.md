@@ -16,6 +16,8 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 | `retention` | `RetentionPolicy` (auch als Einstellungswerte), `RetentionStatus`, `Deferral` | `school_term` |
 | `retention_ledger` | `RetentionLedger`: Zurückstellungen und Protokoll der Löschläufe, nur als Daten | `retention` |
 | `retention_texts` | Sätze, die aus der Frist folgen: Zustand, Reihenfolge, Hinweiszeile, nächster Termin | `retention` |
+| `point_step` | kleinster Punkteschritt: Stufen, Standard 0,5, Lesen des Einstellungswerts, `fits_step`/`fits_task` | – |
+| `checkbox_scoring` | Ankreuz-Wertung: Schlüssel, Anteil je Kästchen (`box_share`, `share_fits`), Formel `checkbox_points` | `point_step` |
 
 ## Invarianten
 
@@ -26,4 +28,6 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 - **Protokoll:** nur Tag, Programm und Anzahl. Mit einem gelöschten Eintrag verschwindet auch der Grund seiner Zurückstellung.
 - **Beschädigte Zurückstellungen** sind ein Fehler; sie gelten nie als „keine“, sonst stünden noch gebrauchte Daten zum Löschen an.
 - **Namen ersetzen:** nur ganze Wörter ab zwei Buchstaben. GRENZE: Ein Vorname, der auch ein gewöhnliches Wort ist, wird mit ersetzt; Verschreibungen und unbekannte Spitznamen bleiben stehen. Darum gibt `mask_names` die Treffer zum Prüfen zurück.
+- **Punkteschritt:** gehört dem Nutzer, nicht der Klausur. Jedes Programm speichert den Rohwert unter `POINT_STEP_KEY`; fehlt er, gilt 0,5, ein unlesbarer ist ein Fehler. Die volle Punktzahl einer Aufgabe passt immer (`fits_task`), damit eine Aufgabe mit 2,25 P wertbar bleibt.
+- **Ankreuz-Wertung:** Anteil = Punkte ÷ richtige Kästchen, ungerundet; nur das Ergebnis wird auf 0,01 gerundet. Ein Anteil passt, wenn jedes mögliche Ergebnis auf dem Schritt liegt (`share_fits`). Schreibweisen und Beschriftungen sind Blattwerks, das Lesen der Kästchen ist des Korrektors.
 - **Die Frist erlaubt nichts.** Ankündigen, Bestätigen und Löschen liegt in den Programmen; gelöscht wird nie ohne Bestätigung.
