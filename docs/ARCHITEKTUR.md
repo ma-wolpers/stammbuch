@@ -2,7 +2,7 @@
 
 ## Warum ein eigenes Paket
 
-Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Schuljahr ausrechnen und dieselbe Frist anwenden. Sie dürfen sich gegenseitig nicht importieren, und bw-gui ist ein Oberflächen-Baukasten. Darum liegen diese Regeln hier, rein und ohne Abhängigkeiten.
+Kursplaner, Kartograph, Korrektor und Blattwerk müssen denselben Kurs meinen, dasselbe Schuljahr ausrechnen, dieselbe Frist anwenden und Kreuze gleich werten. Sie dürfen sich gegenseitig nicht importieren, und bw-gui ist ein Oberflächen-Baukasten. Darum liegen diese Regeln hier, rein und ohne Abhängigkeiten.
 
 ## Module
 
@@ -28,6 +28,6 @@ Kursplaner, Kartograph und Korrektor müssen denselben Kurs meinen, dasselbe Sch
 - **Protokoll:** nur Tag, Programm und Anzahl. Mit einem gelöschten Eintrag verschwindet auch der Grund seiner Zurückstellung.
 - **Beschädigte Zurückstellungen** sind ein Fehler; sie gelten nie als „keine“, sonst stünden noch gebrauchte Daten zum Löschen an.
 - **Namen ersetzen:** nur ganze Wörter ab zwei Buchstaben. GRENZE: Ein Vorname, der auch ein gewöhnliches Wort ist, wird mit ersetzt; Verschreibungen und unbekannte Spitznamen bleiben stehen. Darum gibt `mask_names` die Treffer zum Prüfen zurück.
-- **Punkteschritt:** gehört dem Nutzer, nicht der Klausur. Jedes Programm speichert den Rohwert unter `POINT_STEP_KEY`; fehlt er, gilt 0,5, ein unlesbarer ist ein Fehler. Die volle Punktzahl einer Aufgabe passt immer (`fits_task`), damit eine Aufgabe mit 2,25 P wertbar bleibt.
+- **Punkteschritt:** gehört dem Nutzer, nicht der Klausur. Jedes Programm speichert den Rohwert unter `POINT_STEP_KEY`; fehlt er, gilt 0,5, ein unlesbarer ist ein Fehler. Die volle Punktzahl einer Aufgabe passt immer (`fits_task`), damit eine Aufgabe mit 2,25 P wertbar bleibt. Blattwerk warnt schon beim Schreiben (`KL019`), der Korrektor prüft beim Bewerten.
 - **Ankreuz-Wertung:** Anteil = Punkte ÷ richtige Kästchen, ungerundet; nur das Ergebnis wird auf 0,01 gerundet. Ein Anteil passt, wenn jedes mögliche Ergebnis auf dem Schritt liegt (`share_fits`). Schreibweisen und Beschriftungen sind Blattwerks, das Lesen der Kästchen ist des Korrektors.
 - **Die Frist erlaubt nichts.** Ankündigen, Bestätigen und Löschen liegt in den Programmen; gelöscht wird nie ohne Bestätigung.

@@ -1,6 +1,7 @@
 # Development Log (stammbuch)
 
 ## [Unreleased]
+- **Doku abgeglichen (2026-12-30).** Seit Blattwerk die Schlüssel der Ankreuz-Wertung von hier nimmt (`answer_scoring`, Warnung `KL019`) und der Korrektor die Formel, stimmt die Beschreibung des Umzugs; die Einleitung nennt Blattwerk mit. Kein CHANGELOG-Eintrag.
 - **`CourseKey.same_course` (2026-12-30).** Springen zwischen Kartograph und Kursplaner im Schulpilot: Beide müssen einen empfangenen Schlüssel gleich mit ihren Kursen vergleichen, und `==` unterscheidet „GR6“ von „gr6“. Kein CHANGELOG-Eintrag.
 - **`point_step` und `checkbox_scoring` (2026-12-30).** Nutzerentscheidungen: kleinster Punkteschritt je Nutzer (Standard 0,5), Blattwerk warnt beim Schreiben, der Korrektor prüft Handpunkte und liest keine Kästchen, deren Anteil nicht passt. Beide brauchen denselben Anteil, darum zieht die Formel aus dem Korrektor (`core/domain/checkbox_scoring.code_points`, dort nur noch das Zählen der Kästchen) und die Schlüssel aus Blattwerks `answer_scoring` hierher. `decimal` ist bewusst erlaubt (Punkte ohne Gleitkommareste). Kein CHANGELOG-Eintrag.
 - **`retention_texts` (2026-12-28).** Aus Kartographs `retention_texts`, weil der Korrektor dieselben Sätze braucht. Kein CHANGELOG-Eintrag.
